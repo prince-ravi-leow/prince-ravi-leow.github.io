@@ -39,7 +39,7 @@ Pushing to `main` builds the site and publishes it to GitHub Pages
 - `src/pages/404.astro`: page shown for addresses that do not exist
 - `src/components/Masthead.astro`: photo, name, profile links and the `Person` structured data
 - `src/components/HeroVideo.astro`: looping demo clip and caption
-- `src/components/ExternalLink.astro`: opens external links in a new tab and supports optional icons
+- `src/components/ExternalLink.astro`: link with an optional icon
 - `src/layouts/Base.astro`: page shell, metadata, footer and light/dark switch
 - `src/styles/global.css`: all styling, including light and dark colours
 - `src/assets/`: avatar and demo clip

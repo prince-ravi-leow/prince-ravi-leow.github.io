@@ -8,4 +8,4 @@ interface Props {
 const { href, icon, class: className } = Astro.props;
 ---
 
-<a class={className} href={href} target="_blank" rel="noopener noreferrer">{icon && <span class="resource-icon" aria-hidden="true" set:html={icon.trim()} />}<slot /></a>
+<a class={className} href={href}>{icon && <span class="resource-icon" aria-hidden="true" set:html={icon.trim()} />}<slot /></a>
