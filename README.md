@@ -37,7 +37,7 @@ Pushing to `main` builds the site and publishes it to GitHub Pages
 
 - `src/pages/index.mdx`: main homepage content, written in MDX
 - `src/pages/404.astro`: page shown for addresses that do not exist
-- `src/components/Masthead.astro`: photo, name and profile links
+- `src/components/Masthead.astro`: photo, name, profile links and the `Person` structured data
 - `src/components/HeroVideo.astro`: looping demo clip and caption
 - `src/components/ExternalLink.astro`: opens external links in a new tab and supports optional icons
 - `src/layouts/Base.astro`: page shell, metadata, footer and light/dark switch

@@ -1,5 +1,5 @@
 ---
-import { Image } from "astro:assets";
+import { Image, getImage } from "astro:assets";
 import avatar from "../assets/avatar.png";
 import cvIcon from "bootstrap-icons/icons/person-vcard.svg?raw";
 import emailIcon from "bootstrap-icons/icons/envelope.svg?raw";
@@ -18,7 +18,21 @@ const links = [
   { icon: scholarIcon, label: "Scholar", href: "https://scholar.google.com/citations?user=v0wjZzoAAAAJ&hl=en" },
   { icon: orcidIcon, label: "ORCID", href: "https://orcid.org/0009-0008-8997-2020" },
 ];
+
+const photo = await getImage({ src: avatar, format: "jpg" });
+const personSchema = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Prince Ravi Leow",
+  url: Astro.site,
+  image: new URL(photo.src, Astro.site),
+  jobTitle: "PhD student",
+  affiliation: { "@type": "CollegeOrUniversity", name: "University of Copenhagen" },
+  sameAs: links.filter(({ href }) => href.startsWith("https://")).map(({ href }) => href),
+};
 ---
+
+<script type="application/ld+json" set:html={JSON.stringify(personSchema)} />
 
 <header class="masthead">
   <Image
