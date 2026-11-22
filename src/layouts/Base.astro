@@ -95,7 +95,7 @@ const websiteSchema = {
       sync();
 
       const hint = document.querySelector(".scroll-hint");
-      const mobile = window.matchMedia("(max-width: 700px)").matches;
+      const mobile = window.matchMedia("(width <= 43.75em)").matches;
       const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       const show = setTimeout(
         () => {
