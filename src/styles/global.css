@@ -320,6 +320,14 @@ a:focus-visible {
   gap: 0.55rem 0.6rem;
 }
 
+@media (width > 43.75em) {
+  .masthead .links {
+    display: grid;
+    grid-template-columns: repeat(3, auto);
+    justify-content: start;
+  }
+}
+
 .link-pill {
   display: inline-flex;
   align-items: center;
