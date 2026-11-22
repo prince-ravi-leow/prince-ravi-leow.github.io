@@ -1,0 +1,17 @@
+---
+import Base from "../layouts/Base.astro";
+
+const frontmatter = {
+  title: "Page not found · Prince Ravi Leow",
+  description: "This page does not exist.",
+  noindex: true,
+};
+---
+
+<Base frontmatter={frontmatter}>
+  <section class="not-found">
+    <h1>Page not found</h1>
+    <p>That page doesn't exist, or it has moved.</p>
+    <a class="link-pill" href={import.meta.env.BASE_URL}>Back to the homepage</a>
+  </section>
+</Base>

@@ -491,6 +491,22 @@ a:focus-visible {
   height: 1.35em;
 }
 
+.home > .not-found {
+  grid-column: 1 / -1;
+  padding: clamp(2rem, 12vh, 6rem) var(--gutter) 0;
+  text-align: center;
+}
+
+.not-found h1 {
+  font-size: clamp(2.2rem, 2rem + 1vw, 2.6rem);
+  color: var(--red);
+  margin: 0 0 1rem;
+}
+
+.not-found p {
+  margin-bottom: 1.5rem;
+}
+
 .site-footer {
   font-size: 0.85rem;
   color: var(--muted);
