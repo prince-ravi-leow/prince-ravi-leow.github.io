@@ -12,12 +12,11 @@ On macOS, `brew install node` provides both.
 ## Run
 
 ```sh
-npm install      # once, to install dependencies
-npm run dev      # dev server with live reload at http://localhost:4321
+npm install        # once, to install dependencies
+npm run dev        # dev server with live reload at http://localhost:4321
+npm run dev:phone  # or use this for a phone on the same network
+                   # open the printed "Network" address on your phone
 ```
-
-To preview on a phone on the same network, run `npm run dev:phone` instead and
-open the "Network" address it prints.
 
 ## Build
 
