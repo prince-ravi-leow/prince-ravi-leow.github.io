@@ -98,13 +98,13 @@ const websiteSchema = {
       sync();
 
       const hint = document.querySelector(".scroll-hint");
-      const mobile = window.matchMedia("(width <= 43.75em)").matches;
+      const mobile = window.matchMedia("(width <= 43.75em)");
       const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       const show = setTimeout(
         () => {
           if (window.scrollY < 8 && root.scrollHeight > window.innerHeight + 40) hint?.classList.add("visible");
         },
-        mobile ? 1000 : 3000,
+        mobile.matches ? 1000 : 3000,
       );
       window.addEventListener(
         "scroll",
@@ -115,12 +115,13 @@ const websiteSchema = {
         { once: true, passive: true },
       );
       hint?.addEventListener("click", () => {
-        const bio = document.querySelector(".home > p");
-        const bioTop = bio ? bio.getBoundingClientRect().top + window.scrollY : 0;
-        window.scrollTo({
-          top: Math.max(bioTop - window.innerHeight * 0.45, window.innerHeight * 0.3),
-          behavior: reducedMotion ? "auto" : "smooth",
-        });
+        const behavior = reducedMotion ? "auto" : "smooth";
+        const about = document.getElementById("about-me");
+        if (mobile.matches && about) {
+          about.scrollIntoView({ behavior });
+        } else {
+          window.scrollTo({ top: window.innerHeight * 0.3, behavior });
+        }
       });
     </script>
   </body>

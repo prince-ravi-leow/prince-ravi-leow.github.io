@@ -527,6 +527,10 @@ a:focus-visible {
 }
 
 @media (width <= 43.75em) {
+  #about-me {
+    scroll-margin-top: 2rem;
+  }
+
   .home > .about-intro {
     font-size: 1rem;
   }
@@ -578,28 +582,12 @@ a:focus-visible {
   }
 
   .masthead .links {
-    width: min(100%, 22rem);
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 0.6rem 0.45rem;
     margin-top: 0.25rem;
   }
 
   .masthead .links a {
     min-height: 44px;
-    padding: 0.35rem 0;
-    font-size: clamp(0.72rem, 3.6vw, 0.85rem);
-  }
-
-  @media (width < 23em) {
-    .masthead .links a {
-      flex-direction: column;
-      gap: 0.15rem;
-      border-radius: 1rem;
-    }
-
-    .masthead .links .icon {
-      margin: 0;
-    }
+    padding-inline: min(0.85rem, 3vw);
   }
 
   .theme-toggle {
@@ -680,12 +668,12 @@ a:focus-visible {
     height: 1.7em;
     vertical-align: -0.45em;
   }
+}
 
+@media (width <= 43.75em), (min-width: 82.5em) and (min-height: 43.75em) {
   .masthead .links {
-    display: grid;
     grid-template-columns: auto auto;
     justify-content: center;
-    text-align: left;
     gap: 0.65rem 0.7rem;
   }
 }
