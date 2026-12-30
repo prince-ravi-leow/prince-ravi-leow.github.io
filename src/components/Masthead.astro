@@ -1,11 +1,11 @@
 ---
 import { Image, getImage } from "astro:assets";
 import avatar from "../assets/avatar.png";
-import cvIcon from "bootstrap-icons/icons/person-vcard.svg?raw";
-import emailIcon from "bootstrap-icons/icons/envelope.svg?raw";
+import cvIcon from "bootstrap-icons/icons/person-vcard-fill.svg?raw";
+import emailIcon from "bootstrap-icons/icons/envelope-fill.svg?raw";
 import githubIcon from "bootstrap-icons/icons/github.svg?raw";
 import linkedinIcon from "bootstrap-icons/icons/linkedin.svg?raw";
-import scholarIcon from "bootstrap-icons/icons/mortarboard.svg?raw";
+import scholarIcon from "bootstrap-icons/icons/mortarboard-fill.svg?raw";
 import orcidIcon from "../icons/orcid.svg?raw";
 
 interface Props {
@@ -45,7 +45,7 @@ const personSchema = {
     width={352}
     height={352}
     widths={[144, 160, 288, 320, 352]}
-    sizes="(max-width: 43.75em) 8.55em, (min-width: 82.5em) and (min-height: 43.75em) 10em, clamp(6.75em, 16vw, 9em)"
+    sizes="(max-width: 43.75em) clamp(5.625em, 28vw, 6.75em), (min-width: 82.5em) and (min-height: 43.75em) 10em, clamp(6.75em, 16vw, 9em)"
     loading="eager"
   />
   <div class="identity">

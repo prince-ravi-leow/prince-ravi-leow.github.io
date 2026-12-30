@@ -529,14 +529,11 @@ a:focus-visible {
 @media (width <= 43.75em) {
   #about-me {
     scroll-margin-top: 2rem;
+    margin-bottom: 0.65rem;
   }
 
   .home > .about-intro {
     font-size: 1rem;
-  }
-
-  .home {
-    padding-top: 4.5rem;
   }
 
   .masthead {
@@ -544,7 +541,8 @@ a:focus-visible {
     gap: 0;
     position: relative;
     margin-inline: -0.75rem;
-    padding-inline: 1rem;
+    margin-bottom: 1.25rem;
+    padding: 0.8rem 0.75rem 1rem;
     text-align: center;
   }
 
@@ -556,7 +554,7 @@ a:focus-visible {
 
   .masthead::before {
     order: -2;
-    margin-bottom: 1rem;
+    margin-bottom: 0.55rem;
   }
 
   .masthead .identity {
@@ -564,17 +562,24 @@ a:focus-visible {
   }
 
   .masthead .avatar {
-    width: 7.6rem;
-    margin-bottom: 0.7rem;
+    width: clamp(5rem, 28vw, 6rem);
+    margin-bottom: 0.45rem;
+  }
+
+  .masthead h1 {
+    font-size: clamp(1.4rem, 8vw, 1.85rem);
+    margin-bottom: 0.2rem;
   }
 
   .masthead .role {
     width: 100%;
     font-size: 0.88rem;
+    line-height: 1.35;
+    margin-bottom: 0.75rem;
   }
 
   .masthead .role p + p {
-    font-size: min(1em, 4.4vw);
+    font-size: clamp(0.75rem, 4vw, 0.82rem);
   }
 
   .masthead .role p:first-child {
@@ -582,12 +587,19 @@ a:focus-visible {
   }
 
   .masthead .links {
-    margin-top: 0.25rem;
+    width: min(100%, 16rem);
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.5rem;
   }
 
   .masthead .links a {
     min-height: 44px;
-    padding-inline: min(0.85rem, 3vw);
+    padding: 0.3rem 0.4rem;
+    font-size: 0.8rem;
+  }
+
+  .masthead .links a:not(:hover, :active) {
+    box-shadow: 0 1px 4px rgb(0 0 0 / 0.18), 0 0 0 1px rgb(0 0 0 / 0.06);
   }
 
   .theme-toggle {
@@ -668,9 +680,7 @@ a:focus-visible {
     height: 1.7em;
     vertical-align: -0.45em;
   }
-}
 
-@media (width <= 43.75em), (min-width: 82.5em) and (min-height: 43.75em) {
   .masthead .links {
     grid-template-columns: auto auto;
     justify-content: center;
