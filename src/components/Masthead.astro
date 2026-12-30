@@ -4,18 +4,20 @@ import avatar from "../assets/avatar.png";
 import cvIcon from "bootstrap-icons/icons/person-vcard.svg?raw";
 import emailIcon from "bootstrap-icons/icons/envelope.svg?raw";
 import githubIcon from "bootstrap-icons/icons/github.svg?raw";
-import chevronIcon from "bootstrap-icons/icons/chevron-down.svg?raw";
-import menuIcon from "bootstrap-icons/icons/list.svg?raw";
 import linkedinIcon from "bootstrap-icons/icons/linkedin.svg?raw";
 import scholarIcon from "bootstrap-icons/icons/mortarboard.svg?raw";
 import orcidIcon from "../icons/orcid.svg?raw";
 
+interface Props {
+  description: string;
+}
+
 const links = [
   { icon: cvIcon, label: "CV", href: `${import.meta.env.BASE_URL}cv.pdf` },
-  { icon: emailIcon, label: "Email", href: "mailto:prince.leow@sund.ku.dk" },
+  { icon: emailIcon, label: "Mail", href: "mailto:prince.leow@sund.ku.dk" },
   { icon: linkedinIcon, label: "LinkedIn", href: "https://www.linkedin.com/in/prince-ravi-leow" },
   { icon: githubIcon, label: "GitHub", href: "https://github.com/prince-ravi-leow" },
-  { icon: scholarIcon, label: "Scholar", href: "https://scholar.google.com/citations?user=v0wjZzoAAAAJ&hl=en" },
+  { icon: scholarIcon, label: "Google Scholar", href: "https://scholar.google.com/citations?user=v0wjZzoAAAAJ&hl=en" },
   { icon: orcidIcon, label: "ORCID", href: "https://orcid.org/0009-0008-8997-2020" },
 ];
 
@@ -26,7 +28,8 @@ const personSchema = {
   name: "Prince Ravi Leow",
   url: Astro.site,
   image: new URL(photo.src, Astro.site),
-  jobTitle: "PhD student",
+  description: Astro.props.description,
+  jobTitle: "PhD Fellow",
   affiliation: { "@type": "CollegeOrUniversity", name: "University of Copenhagen" },
   sameAs: links.filter(({ href }) => href.startsWith("https://")).map(({ href }) => href),
 };
@@ -48,17 +51,12 @@ const personSchema = {
   <div class="identity">
     <h1>Prince Ravi Leow</h1>
     <div class="role"><slot /></div>
-    <button class="contact-toggle" type="button" aria-controls="contact-links">
-      <span aria-hidden="true" set:html={menuIcon.trim()} />
-      <span>Contact</span>
-      <span class="chevron" aria-hidden="true" set:html={chevronIcon.trim()} />
-    </button>
     <nav id="contact-links" class="links" aria-label="Profiles and contact">
       {
         links.map(({ icon, label, href }) => (
-          <a class="link-pill" href={href}>
+          <a class="link-pill" href={href} title={label}>
             <span class="icon" aria-hidden="true" set:html={icon.trim()} />
-            <span>{label}</span>
+            <span class:list={{ "scholar-label": icon === scholarIcon }}>{label}</span>
           </a>
         ))
       }
@@ -67,19 +65,6 @@ const personSchema = {
 </header>
 
 <script>
-  const toggle = document.querySelector<HTMLButtonElement>(".contact-toggle");
-  const setOpen = (open: boolean) => toggle?.setAttribute("aria-expanded", String(open));
-  setOpen(false);
-  toggle?.addEventListener("click", (event) => {
-    event.stopPropagation();
-    toggle.dataset.ready = "";
-    setOpen(toggle.getAttribute("aria-expanded") !== "true");
-  });
-  document.addEventListener("click", () => setOpen(false));
-  document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape") setOpen(false);
-  });
-
   const avatar = document.querySelector(".masthead .avatar");
   avatar?.addEventListener("click", () => {
     avatar.classList.add("lift");
@@ -88,7 +73,7 @@ const personSchema = {
 
   const card = document.querySelector(".masthead");
   card?.addEventListener("click", (event) => {
-    if ((event.target as Element).closest(".contact-toggle, .links")) return;
+    if ((event.target as Element).closest(".links")) return;
     card.classList.add("lift");
     setTimeout(() => card.classList.remove("lift"), 600);
   });

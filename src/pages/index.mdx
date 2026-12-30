@@ -1,7 +1,7 @@
 ---
 layout: ../layouts/Base.astro
 title: Prince Ravi Leow
-description: I’m a PhD student building computer vision systems that measure animal behaviour and health.
+description: Prince Ravi Leow is a PhD Fellow at the University of Copenhagen researching computer vision, animal behaviour and farm animal health and welfare.
 ---
 
 import Masthead from "../components/Masthead.astro";
@@ -13,28 +13,33 @@ import paperIcon from "bootstrap-icons/icons/file-earmark-text.svg?raw";
 
 export const components = { a: ExternalLink };
 
-<Masthead>
-PhD student
+<Masthead description={frontmatter.description}>
+PhD Fellow
 
 Section for Health Data Science & AI
 
 University of Copenhagen
 </Masthead>
 
-## Research
+## About me
 
-I develop and train machine learning models to recognise and measure bird behaviours linked to health and welfare from ordinary camera footage.
+<div class="about-intro">
+  <p>My research uses computer vision to explore how changes in animal behaviour can reveal signs of disease and inform our understanding of farm animal health and welfare.</p>
+  <p>Ultimately, I want to make it easier to recognise when animals are unwell, before the signs become obvious to the human eye.</p>
+</div>
+
+## Research showcase
 
 <article>
 
 ### PlayClass: Automated Play Behaviour Classification in Poultry
 
-Presented at CV4Animals Workshop (CVPR 2026), joint first-author
+CVPR, 2026, joint-first author
 
 * <ExternalLink class="link-pill" href="https://doi.org/10.48550/arXiv.2605.27304" icon={paperIcon}>Paper</ExternalLink>
 * <ExternalLink class="link-pill" href="https://github.com/sbhattlab/PlayClass" icon={codeIcon}>Code</ExternalLink>
 
-A computer vision pipeline that classifies play behaviour in chickens from video. Presented at the [CV4Animals Workshop](https://www.cv4animals.com/) and featured in [GitHub Octoverse 2026](https://github.blog/news-insights/octoverse/octoverse-commits-pushes-reach-new-highs-in-2026-as-developers-build-with-agents/). 
+A computer vision pipeline that classifies play behaviour in chickens from video. Presented at the [CV4Animals Workshop @ CVPR, 2026](https://www.cv4animals.com/) and featured in [GitHub Octoverse 2026](https://github.blog/news-insights/octoverse/octoverse-commits-pushes-reach-new-highs-in-2026-as-developers-build-with-agents/).
 
 <HeroVideo>
 Individual chickens tracked and segmented with [`PlayClass`](https://github.com/sbhattlab/PlayClass)

@@ -53,6 +53,7 @@ const websiteSchema = {
     <meta property="og:image:height" content={String(preview.attributes.height)} />
     <meta property="og:image:alt" content="Prince Ravi Leow standing next to a research poster" />
     <meta name="twitter:card" content="summary" />
+    <meta name="twitter:description" content={description} />
     <script type="application/ld+json" set:html={JSON.stringify(websiteSchema)} />
     <title>{title}</title>
     <script is:inline>
