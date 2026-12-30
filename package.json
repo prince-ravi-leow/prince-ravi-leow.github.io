@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "astro dev",
-    "dev:phone": "astro dev --host",
+    "dev:phone": "npm run build && node scripts/preview-phone.mjs",
     "build": "astro check && astro build",
     "preview": "astro preview",
     "check": "astro check"

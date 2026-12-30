@@ -12,10 +12,11 @@ On macOS, `brew install node` provides both.
 ## Run
 
 ```sh
-npm install        # once, to install dependencies
-npm run dev        # dev server with live reload at http://localhost:4321
-npm run dev:phone  # or use this for a phone on the same network
-                   # open the printed "Network" address on your phone
+npm install        # install dependencies once
+npm run dev        # live reload at http://localhost:4321
+npm run dev:phone  # build and open a public Serveo tunnel via SSH
+                   # open the HTTPS link on your phone
+                   # Ctrl+C to stop, then rerun after edits
 ```
 
 ## Build
